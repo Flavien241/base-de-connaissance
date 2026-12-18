@@ -83,7 +83,7 @@ function render(){
  const canExport=!empty&&!(page==='home'&&atelier.view==='M'&&!atelier.mix.length&&!Regles.metrics(rows,f.horizon).length);
  const top=`<header><div class="topline">${only('menu','Menu','Menu','iconbtn mobile')}<span class="mobile-brand">Trajectoires</span>
  <div class="crumb">${icon('GraduationCap',19)} ${atelier.design==='D5'?'Polytech Lyon':Designs.label(atelier.design)} ${icon('ChevronRight',15)} <span>${menus.find(x=>x[0]===page)[2]}</span></div>
- ${btn('sources',demo?'FlaskConical':'Database',src,'source '+(demo?'demo':''))}</div>
+ ${demo?'':btn('sources','Database',src,'source')}</div>
  <div class="headline"><h1>${pageTitle()}</h1><div class="buttons">${btn('import','Upload','Importer Excel') }${page==='admin'?btn('page','LayoutDashboard','Voir le tableau','btn primary','data-to="home"'):btn('export','Download','Exporter '+icon('ChevronDown',15),'btn primary',canExport?'':'disabled')}</div></div></header>`;
  let html;
  if(page==='admin')html='<section id="editor"></section>';
