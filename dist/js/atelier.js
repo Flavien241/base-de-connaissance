@@ -4,16 +4,17 @@
 'use strict';
 const S=G.Stats,V=G.Vues;
 function atelier({esc,btn,icon,modal,flash,download,metricRow,barPanel,donut,trend,table,blockCard,tabs,titlebar,render}){
- let design='D1',view='A',mix=[],comment='',accent=null;
+ const design=Designs.read(document);
+ let view='A',mix=[],comment='',accent=null;
  const readHash=()=>{
    const [id,...ids]=(location.hash.slice(1)||'A').split('-');
    if(!Object.hasOwn(V.titles,id))return;
-   design=Designs.read(location.hash);view=id;mix=[...new Set(ids.filter(k=>Object.hasOwn(V.names,k)))];
+   view=id;mix=[...new Set(ids.filter(k=>Object.hasOwn(V.names,k)))];
  };
  readHash();
  window.addEventListener('hashchange',()=>{readHash();render()});
  function remember(){
-   const hash='#'+[view,...mix,design].join('-');
+   const hash='#'+[view,...mix].join('-');
    try{history.replaceState(null,'',hash)}catch{/* L’affichage local reste utilisable sans historique. */}
  }
  const tone=()=>accent??({A:0,B:1,C:2,M:0}[view]);
@@ -74,22 +75,17 @@ function atelier({esc,btn,icon,modal,flash,download,metricRow,barPanel,donut,tre
    const lines=['TRAJECTOIRES    /    CHOIX DU TABLEAU DE BORD',new Date().toLocaleDateString('fr-FR'),'',
      'Composants retenus, dans l’ordre souhaité',...mix.map((k,i)=>`${i+1}. ${k} · ${V.names[k]} — ${adapt.has(k)?'À adapter':'À garder'}`),
      ...(mix.length?[]:['Aucun choix enregistré']),'','Éléments écartés',...[...discard].map(k=>k+' · '+V.names[k]),'','À décider',...Object.keys(V.names).filter(k=>!selected(k)&&!discard.has(k)).map(k=>k+' · '+V.names[k]),'',
-     'Maquette '+design.slice(1)+' · '+Designs.styles.find(s=>s[0]===design)[1],'Affichage actuel',prefs.unit==='count'?'Effectifs':'Pourcentages',accent===null?'Couleur selon la vue':'Couleur '+Rapports.tones[accent],
+     Designs.label(design),'Affichage actuel',prefs.unit==='count'?'Effectifs':'Pourcentages',design==='D1'?(accent===null?'Couleur selon la vue':'Couleur '+Rapports.tones[accent]):'Couleur '+Designs.pages[design].color,
      'Chiffres clés visibles (A1 et B1) — '+['Emploi','Réponse','CDI','Étranger'].filter((_,i)=>prefs.visible[i]).join(', '),'',
-     'Notes de réunion',comment||'Aucune note.','','Pour retrouver la sélection, ajouter ce fragment à la fin de l’adresse du site, après avoir supprimé le fragment précédent.',['#M',...mix,design].join('-'),...(location.protocol==='https:'?['',location.origin+location.pathname+['#M',...mix,design].join('-')]:[])];
-   download('\ufeff'+lines.join('\r\n'),'Trajectoires_choix.txt','text/plain;charset=utf-8');
+     'Notes de réunion',comment||'Aucune note.','','Pour retrouver la sélection, ajouter ce fragment à la fin de l’adresse du site, après avoir supprimé le fragment précédent.',['#M',...mix].join('-'),...(location.protocol==='https:'?['',location.origin+location.pathname+['#M',...mix].join('-')]:[])];
+   download('\ufeff'+lines.join('\r\n'),'Trajectoires_choix_'+Designs.pages[design].name+'.txt','text/plain;charset=utf-8');
  }
  function select(id){
    view=id;remember();render();
    window.scrollTo(0,0);
  }
  function handle(act,v,prefs){
-   if(act==='designs')Designs.picker(design,modal);
-   else if(act==='design'&&Designs.styles.some(s=>s[0]===v)){
-     design=v;remember();document.getElementById('dialog').close();render();
-     document.querySelector('[data-act="designs"]')?.focus({preventScroll:true});
-   }
-   else if(act==='view')select(v);
+   if(act==='view')select(v);
    else if(act==='choices')choiceSheet();
    else if(act==='notes')saveNotes(prefs);
    else if(act==='showMix'){document.getElementById('dialog').close();select('M')}

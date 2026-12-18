@@ -15,13 +15,29 @@ Les deux modes sont indépendants. Les imports, les réglages et les modificatio
 
 1. Cliquer sur **Importer Excel**. Pour un essai, télécharger un des exemples proposés puis le sélectionner. Pour un contrôle interne sur un poste habilité, choisir le classeur d’insertion, celui de mobilité ou les deux. L’outil accepte jusqu’à dix fichiers `.xlsx` de 25 Mo chacun.
 2. Examiner les promotions, les échéances et les feuilles ignorées avant de cliquer sur **Utiliser ces données**. Le premier import remplace la démonstration. Un nouvel import remplace les vagues déjà présentes pour la même promotion et le même délai.
-3. Dans **Mes données**, ouvrir **Contrôle** ou le lien **à vérifier** de la feuille. Examiner les colonnes reconnues et les alertes. Quand **Corriger** est proposé, vérifier la valeur auprès du service puis choisir **Enregistrer**. Cette modification reste temporaire. Faire rectifier la source puis la réimporter pour reproduire le résultat. Voir les [contrôles Excel](import.md).
+3. Dans **Mes données**, ouvrir **Contrôle** ou le lien **Consulter** de la feuille. Examiner les colonnes reconnues et les alertes. Quand **Corriger** est proposé, vérifier la valeur auprès du service puis choisir **Enregistrer**. Cette modification reste temporaire. Faire rectifier la source puis la réimporter pour reproduire le résultat. Voir les [contrôles Excel](import.md).
 4. Dans **Tableau de bord**, choisir **Promotion**, **Enquête**, **Spécialité**, **Formation** et **Genre**. Cliquer sur l’icône de définition d’un chiffre clé pour connaître sa base. Basculer entre **%** et **Nombre**. Utiliser **Réinitialiser les filtres** en cas de sélection vide.
 5. Pour la mobilité, ouvrir **Mobilité**. Si les deux bases sont présentes, **Mes données** compare également les effectifs par spécialité et par genre pour une même promotion. Ce contrôle ne rapproche aucune personne individuellement.
 
+## Présenter le site et les quatre maquettes
+
+Le site principal s’ouvre sur **Projection**, avec son bandeau bleu marine. Les quatre maquettes sont des pages indépendantes. Les onglets Synthèse, Comparaisons et Parcours restent des vues du même tableau de bord.
+
+| Page | Usage |
+| --- | --- |
+| [Site principal](../dist/index.html) | Présenter les fonctions et tester les enquêtes. |
+| [1. Trajectoires](../dist/Maquette_1_Trajectoires.html) | Menu latéral et accents turquoise. |
+| [2. Campus](../dist/Maquette_2_Campus.html) | Navigation horizontale sur grand écran. |
+| [3. Revue](../dist/Maquette_3_Revue.html) | Graphiques sur une colonne et titres en sérif. |
+| [4. Analyse](../dist/Maquette_4_Analyse.html) | Cartes compactes et tableaux rapprochés. |
+
+Ouvrir chaque fichier dans un onglet. Les cinq pages démarrent avec les mêmes données fictives. Chaque onglet garde ses propres filtres, choix et fichiers importés jusqu’au rechargement. Télécharger la fiche de choix avant de quitter chaque page. Le nom du fichier de notes indique la présentation utilisée.
+
+Pour produire les HTML indépendants du réseau depuis la racine du dépôt, exécuter `python3 scripts/presentation.py exports/presentation`. Les fichiers produits incluent les données fictives. Les modèles institutionnels privés se chargent séparément.
+
 ## Composer et retrouver le tableau de bord
 
-Comparer **A Synthèse**, **B Comparaisons** et **C Parcours** à filtres constants. Ajouter des blocs avec **+**, puis les ordonner avec les flèches dans **Ma sélection**. Dans **Personnaliser**, choisir les rubriques, les chiffres clés, la couleur et l’unité, puis **Appliquer**. **Par défaut** rétablit les réglages initiaux.
+Comparer **A Synthèse**, **B Comparaisons** et **C Parcours** à filtres constants. Ajouter des blocs avec **+**, puis les ordonner avec les flèches dans **Ma sélection**. Dans **Personnaliser**, choisir les rubriques, les chiffres clés et l’unité, puis **Appliquer**. **Par défaut** rétablit les réglages initiaux.
 
 Dans **Fiche de choix**, indiquer les blocs à garder, adapter ou écarter. Saisir les notes de réunion et cliquer sur **Télécharger mes choix (.txt)**. L’option **Adapter** consigne une demande de changement. Pour récupérer les blocs et leur ordre, reprendre le fragment fourni dans le fichier, par exemple `#M-A1-B3-C2`, à la fin de l’adresse du site à la place du fragment précédent. Rétablir manuellement les autres réglages et les filtres. Les données d’enquête et les notes restent absentes de l’adresse.
 
@@ -30,7 +46,6 @@ Dans **Administration**, utiliser **Nouvel indicateur** ou **Adapter**. Vérifie
 ## Exporter et quitter le mode autonome
 
 - Ouvrir le tableau souhaité ou un formulaire **CTI**, **CDEFI** ou **Onisep**. Déplier les tableaux pour vérifier les bases et les avertissements. La CTI ouvre le mode **Selon les fiches**. La **Variante complétée** permet de comparer d’autres champs. Onisep impose la voie FISE à six mois. Consulter les [méthodes](METHODES.md).
-- **Choisir le design** permet de comparer Trajectoires, Campus, Revue, Analyse et Projection en conservant les filtres et les données de la session. Le fragment de lien retient le design et les blocs. Après actualisation, les fichiers Excel sont à réimporter.
 - Les alertes à l’import précisent le champ ou la cellule concernés et la conséquence sur le calcul. La ligne reste disponible pour les autres indicateurs.
 - Dans **Exporter**, cliquer sur **Charger les modèles** et sélectionner le fichier privé `Modeles_Polytech_2023.json` une fois par session. Ne pas publier ce fichier. Son empreinte est vérifiée avant lecture.
 - **Exporter** propose les quatre modèles de la campagne 2023 sur le tableau de bord. Dans chaque rubrique, seul le PDF de cette rubrique est proposé. Les PDF suivent les périmètres des formulaires. Le classeur Excel suit les filtres. Vérifier les petits effectifs avant diffusion.

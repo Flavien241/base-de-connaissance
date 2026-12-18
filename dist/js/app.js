@@ -75,7 +75,6 @@ function buildReport(){
 }
 function pageTitle(){return page==='admin'?'Administration des indicateurs':R.titles[page]}
 function render(){
- document.documentElement.dataset.design=atelier.design;
  document.documentElement.style.setProperty('--a',R.tones[page==='home'?atelier.tone():prefs.color]);
  sidebar();
  const list=align(),filters=list.length?filterPanel(list):'';
@@ -83,8 +82,7 @@ function render(){
  const src=demo?'Données fictives':'Import Excel';
  const canExport=!empty&&!(page==='home'&&atelier.view==='M'&&!atelier.mix.length&&!Regles.metrics(rows,f.horizon).length);
  const top=`<header><div class="topline">${only('menu','Menu','Menu','iconbtn mobile')}<span class="mobile-brand">Trajectoires</span>
- <div class="crumb">${icon('GraduationCap',19)} Polytech Lyon ${icon('ChevronRight',15)} <span>${menus.find(x=>x[0]===page)[2]}</span></div>
- ${btn('designs','Layers','Choisir le design','btn design-button')}
+ <div class="crumb">${icon('GraduationCap',19)} ${atelier.design==='D5'?'Polytech Lyon':Designs.label(atelier.design)} ${icon('ChevronRight',15)} <span>${menus.find(x=>x[0]===page)[2]}</span></div>
  ${btn('sources',demo?'FlaskConical':'Database',src,'source '+(demo?'demo':''))}</div>
  <div class="headline"><h1>${pageTitle()}</h1><div class="buttons">${btn('import','Upload','Importer Excel') }${page==='admin'?btn('page','LayoutDashboard','Voir le tableau','btn primary','data-to="home"'):btn('export','Download','Exporter '+icon('ChevronDown',15),'btn primary',canExport?'':'disabled')}</div></div></header>`;
  let html;
@@ -95,7 +93,7 @@ function render(){
  else html=reportView(rows,buildReport());
  $('content').innerHTML=top+(page==='home'?atelier.bar():'')+filters+html+`<footer>${icon('LockKeyhole',15)} Mode autonome · Les données restent sur cet appareil. Résultats non masqués. ${btn('help','','Aide','link')}</footer>`;
  if(page==='admin')Regles.mount($('editor'),{rows,horizon:f.horizon,label:rows.length?src+' · '+S.label(f):'Aucune donnée pour cette sélection',icon,flash});
- document.title=pageTitle()+' · Trajectoires';
+ document.title=pageTitle()+' · '+(atelier.design==='D5'?'Trajectoires':Designs.label(atelier.design));
 }
 function tabs(items,key,active){
  return `<div class="tabs">${items.map(([id,text])=>btn(key,'',text,active===id?'on':'',`data-value="${id}" aria-pressed="${active===id}"`)).join('')}</div>`;
@@ -218,7 +216,7 @@ function settings(){
  const checks=(key,items)=>items.map((n,i)=>`<label class="check"><input type="checkbox" data-array="${key}" value="${i}" ${prefs[key][i]?'checked':''}>${esc(n)}</label>`).join('');
  modal('Personnaliser',`<form id="preferences"><h3>Affichage du tableau de bord</h3>
  <div class="radios">${[['percent','Pourcentages'],['count','Effectifs']].map(([v,n])=>`<label><input name="unit" type="radio" value="${v}" ${prefs.unit===v?'checked':''}>${n}</label>`).join('')}</div>
- <h3>Couleur principale</h3><div class="swatches">${R.tones.map((c,i)=>`<label title="${['Sarcelle','Bleu','Violet','Terre cuite'][i]}"><input name="color" type="radio" value="${i}" aria-label="${['Sarcelle','Bleu','Violet','Terre cuite'][i]}" ${(page==='home'?atelier.tone():prefs.color)===i?'checked':''}><i style="background:${c}">${icon('Check')}</i></label>`).join('')}</div>
+ ${atelier.design==='D1'?`<h3>Couleur principale</h3><div class="swatches">${R.tones.map((c,i)=>`<label title="${['Sarcelle','Bleu','Violet','Terre cuite'][i]}"><input name="color" type="radio" value="${i}" aria-label="${['Sarcelle','Bleu','Violet','Terre cuite'][i]}" ${(page==='home'?atelier.tone():prefs.color)===i?'checked':''}><i style="background:${c}">${icon('Check')}</i></label>`).join('')}</div>`:''}
  <h3>Chiffres clés des vues A1 et B1</h3><div class="check-grid">${checks('visible',names)}</div>
  <h3>Rubriques de la synthèse A</h3><div class="check-grid">${checks('sections',panelNames)}</div>
  <h3>Tableaux et formulaires</h3>
@@ -228,8 +226,8 @@ function settings(){
    e.preventDefault();const form=e.currentTarget;
    const values=k=>[...form.querySelectorAll('[data-array="'+k+'"]')].map(el=>el.checked);
    if(!values('visible').some(Boolean)){$('prefError').textContent='Gardez au moins un chiffre clé.';return}
-   if(+form.elements.color.value!==(page==='home'?atelier.tone():prefs.color))atelier.paint(+form.elements.color.value);
-   prefs={...prefs,unit:form.elements.unit.value,color:+form.elements.color.value,split:form.elements.split.checked,visible:values('visible'),sections:values('sections')};
+   if(form.elements.color&&+form.elements.color.value!==(page==='home'?atelier.tone():prefs.color))atelier.paint(+form.elements.color.value);
+   prefs={...prefs,unit:form.elements.unit.value,color:form.elements.color?+form.elements.color.value:prefs.color,split:form.elements.split.checked,visible:values('visible'),sections:values('sections')};
    dialog.close();render();flash('Affichage personnalisé pour cette session.');
  };
 }
