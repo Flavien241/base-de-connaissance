@@ -30,7 +30,10 @@ Dans **Administration**, utiliser **Nouvel indicateur** ou **Adapter**. Vérifie
 ## Exporter et quitter le mode autonome
 
 - Ouvrir le tableau souhaité ou un formulaire **CTI**, **CDEFI** ou **Onisep**. Déplier les tableaux pour vérifier les bases et les avertissements. La CTI ouvre le mode **Selon les fiches**. La **Variante complétée** permet de comparer d’autres champs. Onisep impose la voie FISE à six mois. Consulter les [méthodes](METHODES.md).
-- Cliquer sur **Exporter**, vérifier les filtres, puis choisir **Rapport PDF** ou **Classeur Excel**. Les tableaux repliés sont inclus. Le classeur contient des résultats modifiables. Conserver les rapports dans un espace habilité et vérifier les petits effectifs avant diffusion.
+- **Choisir le design** permet de comparer Trajectoires, Campus, Revue, Analyse et Projection en conservant les filtres et les données de la session. Le fragment de lien retient le design et les blocs. Après actualisation, les fichiers Excel sont à réimporter.
+- Les alertes à l’import précisent le champ ou la cellule concernés et la conséquence sur le calcul. La ligne reste disponible pour les autres indicateurs.
+- Dans **Exporter**, cliquer sur **Charger les modèles** et sélectionner le fichier privé `Modeles_Polytech_2023.json` une fois par session. Ne pas publier ce fichier. Son empreinte est vérifiée avant lecture.
+- **Exporter** propose les quatre modèles de la campagne 2023 sur le tableau de bord. Dans chaque rubrique, seul le PDF de cette rubrique est proposé. Les PDF suivent les périmètres des formulaires. Le classeur Excel suit les filtres. Vérifier les petits effectifs avant diffusion.
 - Sauvegarder les règles via **Télécharger les règles** ou, en interne, **Archive avec résultats**. À la prochaine ouverture, **Importer un fichier JSON** remplace les règles de l’onglet après confirmation. Ce fichier ne restaure aucune base Excel.
 - Après un import, **Mes données** puis **Vider la session** efface aussi les choix et les règles. Recharger la page ramène aux données fictives et perd les changements temporaires. La sélection des blocs peut subsister dans l’adresse. Les fichiers téléchargés restent sur le poste.
 

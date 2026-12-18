@@ -75,6 +75,7 @@ function buildReport(){
 }
 function pageTitle(){return page==='admin'?'Administration des indicateurs':R.titles[page]}
 function render(){
+ document.documentElement.dataset.design=atelier.design;
  document.documentElement.style.setProperty('--a',R.tones[page==='home'?atelier.tone():prefs.color]);
  sidebar();
  const list=align(),filters=list.length?filterPanel(list):'';
@@ -83,6 +84,7 @@ function render(){
  const canExport=!empty&&!(page==='home'&&atelier.view==='M'&&!atelier.mix.length&&!Regles.metrics(rows,f.horizon).length);
  const top=`<header><div class="topline">${only('menu','Menu','Menu','iconbtn mobile')}<span class="mobile-brand">Trajectoires</span>
  <div class="crumb">${icon('GraduationCap',19)} Polytech Lyon ${icon('ChevronRight',15)} <span>${menus.find(x=>x[0]===page)[2]}</span></div>
+ ${btn('designs','Layers','Choisir le design','btn design-button')}
  ${btn('sources',demo?'FlaskConical':'Database',src,'source '+(demo?'demo':''))}</div>
  <div class="headline"><h1>${pageTitle()}</h1><div class="buttons">${btn('import','Upload','Importer Excel') }${page==='admin'?btn('page','LayoutDashboard','Voir le tableau','btn primary','data-to="home"'):btn('export','Download','Exporter '+icon('ChevronDown',15),'btn primary',canExport?'':'disabled')}</div></div></header>`;
  let html;
@@ -184,20 +186,33 @@ function updatePage(target){
 }
 function exportPanel(){
  const data=buildReport();
- modal('Exporter les résultats',`<p class="intro">${esc(data.title)}<br>${esc(data.label)}</p>
- ${demo?note('Ce rapport utilise les données fictives de démonstration.','FlaskConical','warn'):''}
- <div class="stack">${[['pdf','FileText','Rapport PDF','Document A4 avec les filtres et les règles de calcul.'],['xlsx','FileSpreadsheet','Classeur Excel','Tableaux modifiables pour remplir les formulaires.']].map(([key,ico,title,txt])=>btn('save'+key,ico,`<span><b>${title}</b><small>${txt}</small></span>${icon('Download')}`,'filebtn')).join('')}</div>
- <p class="sub">L’export reprend la rubrique ouverte et ses tableaux repliés. Vérifiez les petits effectifs avant toute diffusion.</p><div id="result" role="status"></div>`);
+ const names={cti:'CTI · Insertion',mob:'CTI · Mobilité',cdefi:'CDEFI',onisep:'Onisep'};
+ const keys=page==='home'?Object.keys(names):[page];
+ const forms=keys.map(k=>{
+   const ok=Formulaires.available(k,batches);
+   return btn('formpdf','FileText',`<span><b>${names[k]} · PDF</b><small>${Formulaires.descriptions[k]}</small>${ok?'':'<small class="amber">Importez le classeur 2022 correspondant.</small>'}</span>${icon('Download')}`,'filebtn',`data-value="${k}" ${ok&&Formulaires.loaded?'':'disabled'}`);
+ }).join('');
+ modal('Exporter les résultats',`
+ ${demo?note('Données fictives de démonstration. Importez les classeurs avant de préparer les formulaires.','FlaskConical','warn'):''}
+ <h3>Formulaires · Campagne 2023</h3>
+ <p class="sub">Chaque modèle reprend son périmètre complet, indépendamment des filtres à l’écran. Les cases sans données restent vides. Vérifiez les résultats avant diffusion.</p>
+  ${Formulaires.loaded?note('Quatre modèles chargés sur cet appareil.','FileCheck2'):`<div class="import-alerts"><strong>Charger les modèles pour activer les PDF</strong><p>Sélectionnez Modeles_Polytech_2023.json une fois par session. Le fichier reste sur cet appareil.</p>
+ <input id="models" type="file" accept=".json,application/json" hidden>
+ ${btn('models','Upload','Charger les modèles','btn')}<p role="alert" id="model-error"></p></div>`}
+ <div class="stack">${forms}</div>
+ <h3>Vue filtrée · ${esc(data.title)}</h3><p class="sub">${esc(data.label)}</p>
+ <div class="stack">${[['xlsx','FileSpreadsheet','Classeur Excel','Tableaux modifiables de la sélection.']].map(([key,ico,title,txt])=>btn('save'+key,ico,`<span><b>${title}</b><small>${txt}</small></span>${icon('Download')}`,'filebtn')).join('')}</div>
+ <div id="result" role="status"></div>`);
 }
-async function generate(ext){
+async function generate(ext,form){
  const data=buildReport();
- dialog.querySelectorAll('.filebtn').forEach(el=>el.disabled=true);
+ const enabled=dialog.querySelectorAll('.filebtn:enabled');enabled.forEach(el=>el.disabled=true);
  $('result').textContent='Préparation du fichier…';
  try{
-   const bytes=ext==='pdf'?await R.toPDF(data):R.toExcel(data);
-   const name=['Trajectoires',demo?'demo':'',page==='home'?'insertion_'+atelier.view:page,f.year,f.horizon?f.horizon+'m':'',f.spec,f.track,f.sex,page==='cti'?prefs.mode:''].filter(Boolean).join('_').replace(/[^\p{L}\d_]+/gu,'-');
+   const bytes=form?await Formulaires.pdf(form,batches):R.toExcel(data);
+   const name=form?[demo?'DEMO':'Formulaire',form,'2022',form==='cti'?'fiche':''].filter(Boolean).join('_'):['Trajectoires',demo?'demo':'',page==='home'?'insertion_'+atelier.view:page,f.year,f.horizon?f.horizon+'m':'',f.spec,f.track,f.sex,page==='cti'?prefs.mode:''].filter(Boolean).join('_').replace(/[^\p{L}\d_]+/gu,'-');
    download(bytes,name+'.'+ext,ext==='pdf'?'application/pdf':xMime);dialog.close();flash('Le fichier est prêt. Retrouvez-le dans vos téléchargements.');
- }catch(e){if($('result'))$('result').textContent='Export impossible. '+e.message;dialog.querySelectorAll('.filebtn').forEach(el=>el.disabled=false)}
+ }catch(e){if($('result'))$('result').textContent='Export impossible. '+e.message;enabled.forEach(el=>el.disabled=false)}
 }
 function settings(){
  const checks=(key,items)=>items.map((n,i)=>`<label class="check"><input type="checkbox" data-array="${key}" value="${i}" ${prefs[key][i]?'checked':''}>${esc(n)}</label>`).join('');
@@ -258,9 +273,11 @@ async function prepare(files){
 const same=(a,b)=>a.year===b.year&&a.horizon===b.horizon;
 function listing(list,tools=true){
  return `<div class="filelist">${list.map((b,i)=>{
-   const issues=b.issues.filter(it=>!it.corrected).length;
-   return `<div class="record"><div><b>${esc(b.kind==='mob'?'Mobilité · '+b.year:'Promotion '+b.year+' · '+b.horizon+' mois')}</b><small>${esc(b.filename)} · ${esc(b.sheet)}</small><small>${b.rows.length} diplômés · ${b.horizon?S.valid(b.rows).length+' réponses valides':b.excluded+' dossiers écartés'}${b.horizon&&b.excluded?' · '+b.excluded+' doublons écartés':''}</small></div>
-   ${tools?btn('audit',issues?'CircleAlert':'FileCheck2',issues?issues+' à vérifier':'Contrôle','link '+(issues?'amber':''),`data-value="${i}"`):`<span class="${issues?'amber':'good'}">${issues?issues+' à vérifier':'Prêt'}</span>`}</div>`
+   const alerts=b.issues.filter(it=>!it.corrected);
+   const issues=alerts.length,summary=issues===1?'1 alerte non bloquante':issues+' alertes non bloquantes';
+   const details=issues?`<section class="import-alerts"><strong>Import possible · ${summary}</strong><ul>${alerts.map(it=>`<li>${esc(Formulaires.alertText(b,it))}</li>`).join('')}</ul></section>`:'';
+   return `<div class="record"><div><b>${esc(b.kind==='mob'?'Mobilité · '+b.year:'Promotion '+b.year+' · '+b.horizon+' mois')}</b><small>${esc(b.filename)} · ${esc(b.sheet)}</small><small>${b.rows.length} diplômés · ${b.horizon?S.valid(b.rows).length+' réponses valides':b.excluded+' dossiers écartés'}${b.horizon&&b.excluded?' · '+b.excluded+' doublons écartés':''}</small>${details}</div>
+   ${tools?btn('audit',issues?'CircleAlert':'FileCheck2',issues?'Consulter':'Contrôle','link '+(issues?'amber':''),`data-value="${i}"`):issues?'':'<span class="good">Prêt</span>'}</div>`
  }).join('')}</div>`;
 }
 function reconciliation(){
@@ -277,7 +294,7 @@ const labels={id:'Identifiant utilisé pour les doublons',year:'Promotion',track
 function audit(i){
  const b=batches[i],col=b.columns;
  const fields=Object.entries(labels).filter(([k])=>col[k]).map(([k,name])=>[name,col[k]]);
- const issues=b.issues.map((item,j)=>`<div class="record"><div><b>Ligne ${item.line}</b><small>${esc(item.msg)}</small></div>${item.field?btn('fix','SquarePen',item.corrected?'Corrigé':'Corriger','link',`data-value="${i}-${j}"`):''}</div>`).join('');
+ const issues=b.issues.map((item,j)=>`<div class="record"><div><b>Ligne ${item.line}</b><small>${esc(Formulaires.alertText(b,item))}</small></div>${item.field?btn('fix','SquarePen',item.corrected?'Corrigé':'Corriger','link',`data-value="${i}-${j}"`):''}</div>`).join('');
  modal(b.sheet,`<p class="intro">${esc(b.filename)}</p>${issues||note('Aucune anomalie détectée par les contrôles automatiques.','CircleCheckBig')}
  ${b.horizon?note('Les non-répondants restent dans le dénominateur du taux de réponse. Une valeur manquante exclut uniquement la ligne du calcul concerné.'):note('Seules les lignes indiquées comme diplômées sont retenues.')}
  <h3>Colonnes reconnues</h3>${table({head:['Champ','Colonne Excel'],body:fields,percent:[]})}
@@ -296,12 +313,18 @@ function help(){
  modal('Guide d’utilisation',`<div class="guide"><h3>1. Choisir les données</h3><p>« Importer Excel » lit une ou plusieurs enquêtes .xlsx. Nommez les onglets « Promo 2022 à 6 mois » ou « Promo 2021 à 18 mois » et indiquez l’année dans le nom du fichier de mobilité. Les exemples sont téléchargeables dans la fenêtre d’import.</p>
  <h3>2. Vérifier les réponses</h3><p>Dans « Mes données », ouvrez le contrôle d’une feuille pour vérifier les colonnes et corriger les anomalies. Une cellule vide n’est jamais convertie en zéro. « N/D » signifie que le calcul n’a pas de base exploitable.</p>
  <h3>3. Explorer</h3><p>Choisissez une promotion, puis une vague disponible. Cliquez sur une barre pour isoler une spécialité. FISE désigne la formation sous statut étudiant, FISA l’apprentissage. Les filières de la base de mobilité sont conservées séparément des enquêtes d’emploi.</p>
- <h3>4. Restituer</h3><p>Choisissez le tableau de bord pour la direction, ou une rubrique CTI, CDEFI ou Onisep pour les organismes. « Exporter » reprend les filtres et les tableaux de cette rubrique, en PDF ou en Excel. Vérifiez les petits effectifs avant diffusion.</p>
+ <h3>4. Restituer</h3><p>Les PDF suivent les modèles de la campagne 2023. Les filtres et le design à l’écran ne changent pas les formulaires. Le classeur Excel reprend la sélection affichée. Vérifiez les petits effectifs avant diffusion.</p>
  <h3>5. Composer la vue de la direction</h3><p>Parcourez A, B et C. Les filtres restent identiques. Ajoutez un élément avec son bouton + puis ouvrez « Ma sélection ». Les flèches changent l’ordre. La « Fiche de choix » permet de télécharger le relevé et vos notes ou les maquettes PDF vierges.</p>
  <h3>6. Adapter les indicateurs</h3><p>Dans « Administration », créez une règle ou adaptez un modèle. Indiquez sa base et les réponses à compter, puis vérifiez l’aperçu. Les règles actives apparaissent sous les graphiques et dans les deux exports du tableau de bord. Conservez-les en JSON avant de quitter la page. Seul le mode services sur serveur local gère les accès distincts et le masquage de démonstration. La vue autonome est réservée au traitement local par une personne autorisée.</p>
  ${note('Un rechargement rétablit la démonstration. Aucun classeur ni identifiant n’est envoyé à un serveur.','ShieldCheck')}</div>`);
 }
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
+ if(e.target.id==='models'){
+   const file=e.target.files[0];if(!file)return;
+   try{await Formulaires.loadModels(file);if($('models')===e.target)exportPanel()}
+   catch(err){e.target.value='';if($('model-error'))$('model-error').textContent=err.message}
+   return;
+ }
  const k=e.target.dataset.filter;if(!k)return;
  f[k]=['year','horizon'].includes(k)?+e.target.value:e.target.value;render();
  document.querySelector('[data-filter="'+k+'"]')?.focus({preventScroll:true});
@@ -313,8 +336,8 @@ document.addEventListener('click',async e=>{
  const actions={
    page:()=>updatePage(to),menu:()=>document.body.classList.toggle('menu-open'),close:()=>dialog.close(),
    reset:()=>{reset();render()},sources,import:picker,help,prefs:settings,export:exportPanel,
-   pick:()=>$('files').click(),sample:()=>download(b64(Exemples[v]),v,xMime),
-   audit:()=>audit(+v),fix:()=>fix(v),savepdf:()=>generate('pdf'),savexlsx:()=>generate('xlsx'),
+   models:()=>$('models').click(),pick:()=>$('files').click(),sample:()=>download(b64(Exemples[v]),v,xMime),
+   audit:()=>audit(+v),fix:()=>fix(v),formpdf:()=>generate('pdf',v),savexlsx:()=>generate('xlsx'),
    confirm:()=>{
      if(!pending)return;
      batches=[...(demo?[]:batches.filter(old=>!pending.some(next=>same(old,next)))),...pending];
@@ -324,7 +347,7 @@ document.addEventListener('click',async e=>{
      flash(added+' feuille'+(added>1?'s importées':' importée')+' · Résultats mis à jour.');window.scrollTo(0,0);
    },
    erase:()=>modal('Vider la session ?',`<p class="intro">Les données, les corrections, les choix et les règles personnelles seront effacés de la mémoire. Téléchargez vos notes et vos règles avant de continuer. Vous retrouverez les données fictives.</p><div class="modal-foot">${btn('sources','','Annuler')}${btn('demo','','Vider la session','btn primary')}</div>`),
-   demo:async()=>{dialog.close();atelier.clear();prefs=structuredClone(R.def);Regles.load({...Regles.save(),rules:[]});await showDemo()},
+   demo:async()=>{dialog.close();atelier.clear();Formulaires.clear();prefs=structuredClone(R.def);Regles.load({...Regles.save(),rules:[]});await showDemo()},
    prefreset:()=>{atelier.paint(null);prefs=structuredClone(R.def);dialog.close();render()},
    unit:()=>{prefs.unit=v;render()},mode:()=>{prefs.mode=v;render()},
    focusSpec:()=>{f.spec=v;render()},setyear:()=>{f.year=+v;render()},

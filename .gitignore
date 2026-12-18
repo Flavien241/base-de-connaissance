@@ -47,3 +47,7 @@ sources/
 Trajectoires_archive_interne*.json
 Trajectoires_choix*.txt
 Trajectoires_regles*.json
+
+# Modèles privés de la campagne
+Modeles_Polytech_*.json
+dist/js/modele-*.js

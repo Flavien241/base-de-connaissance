@@ -35,3 +35,14 @@ Les lignes sont construites pour les voies présentes dans la sélection. Une vo
 ## Avant diffusion
 
 Comparer à périmètre et enquête identiques. Vérifier les champs N/D et les petits effectifs, relire les avertissements puis faire approuver la restitution. Les rapports locaux PDF et Excel sont des supports de travail. Le serveur de démonstration archive temporairement les versions de son modèle CTI et leurs résultats. Conserver les preuves autorisées hors de Git. Voir le [bilan des tests](recette_2026-12-17.md).
+
+## Modèles utilisés pour les exports du site
+
+Les deux extraits CTI conservent les pages et les intitulés des PDF fournis. Les cases de résultat sont remplies après suppression des réponses historiques. La CDEFI et l’Onisep sont issus de conversions des documents Word reçus. Les deux dernières pages CDEFI comportent des tableaux en image. Les textes Onisep s’adaptent à la place disponible. Le contrôle final exige les PDF de référence de ces deux organismes.
+
+- Insertion CTI, Informatique uniquement. Les deux vagues sont réunies dans un document selon les fiches. Le pays du contrat reste à confirmer pour les CDI et les cadres.
+- Mobilité CTI, Mathématiques appliquées FISE uniquement. Aucune réaffectation des stages de six mois. Les pays non fournis restent vides.
+- CDEFI, emploi à six mois et comparaison strictement à 12 ou 15 mois. La base ne distingue pas les embauches avant diplôme des délais de zéro mois. Les CDI sont une approximation des CDI de droit français. Les autres secteurs regroupent les libellés sans correspondance directe, dont le conseil.
+- Onisep, cinq blocs présents dans le modèle. Vérifier les approximations sur le lieu et les secteurs du premier emploi. Aucun salaire n’est inventé.
+
+Les maquettes ne modifient jamais les formulaires. Le script de synthèse interne et ses rapports filtrés sont distincts des formulaires du site.
