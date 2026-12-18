@@ -1,0 +1,49 @@
+.rg-root{display:grid;gap:16px;min-width:0}
+.rg-root .card{padding:21px 23px}
+.rg-root h3{margin:0 0 7px;font-size:1rem}
+.rg-root p{font-size:.92rem;line-height:1.55;color:var(--muted);max-width:76ch;overflow-wrap:anywhere}
+.rg-root h2{margin-bottom:5px}
+.rg-flex,.rg-tools,.rg-template,.rg-check,.rg-num{display:flex;align-items:center;gap:12px}
+.rg-flex{justify-content:space-between}
+.rg-root .btn{flex-shrink:0}
+.rg-template,.rg-tools{flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:.9rem}
+.rg-template label,.rg-label,.rg-check{font-size:.91rem;font-weight:600}
+.rg-root select,.rg-root input:not([type=checkbox]){background-color:white;color:var(--ink);border:1px solid #d6dfe4;border-radius:8px;min-width:0;width:100%;height:41px;padding:7px 10px;font-size:.92rem;font-weight:400}
+.rg-root select{padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23536779' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px;background-position:right 10px center}
+.rg-template select{width:auto;max-width:100%;flex:1 1 190px}
+.rg-root .rg-link,.rg-root .rg-danger{font-size:.9rem;color:var(--a);font-weight:600;min-height:32px}
+.rg-root .rg-danger{color:#a73537;margin-left:auto}
+.rg-root .rg-link:hover,.rg-root .rg-danger:hover{text-decoration:underline}
+.rg-empty{padding:23px;border:1px dashed #c5d0d5;color:var(--muted);border-radius:13px;font-size:.95rem;text-align:center}
+.rg-result{display:grid;text-align:right;flex-shrink:0}
+.rg-result strong,.rg-box strong{font-size:1.65rem;letter-spacing:-.03em;color:var(--a);line-height:1.3}
+.rg-columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:24px;margin-top:14px}
+.rg-columns>div,.rg-root .rg-flex>div{min-width:0;overflow-wrap:anywhere}
+.rg-columns h3{margin:17px 0 9px}
+.rg-columns .rg-link{margin-top:5px}
+.rg-label{display:grid;gap:6px}
+.rg-rule{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) 26px;gap:7px;align-items:center;margin-top:9px}
+.rg-rule .rg-minus{height:30px;color:var(--muted);border-radius:7px}
+.rg-rule .rg-minus:hover{background:#ffedef;color:#a83537}
+.rg-rule .rg-num{font-size:.88rem;gap:4px;min-width:0}
+.rg-box{padding:17px;background:var(--tint);border-radius:12px}
+.rg-kicker{font-weight:600;font-size:.91rem;margin-bottom:4px}
+.rg-box strong{display:block;margin:10px 0 3px;font-size:2rem}
+.rg-box p{margin-top:12px;color:var(--ink)}
+.rg-tip,.rg-check{margin:14px 0}
+.rg-root .rg-tip{font-size:.86rem}
+.rg-root [role=alert]:not(:empty){margin-top:12px;color:#a73537;font-size:.92rem}
+.rg-sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:980px){.rg-columns{grid-template-columns:1fr}.rg-root .card{padding:16px}}
+@media(max-width:660px){.rg-root .rg-flex{align-items:flex-start;flex-wrap:wrap}.rg-rule{grid-template-columns:1fr 1fr 26px;background:#f6f8fa;border-radius:10px;padding:8px}.rg-rule>select:first-child{grid-column:1/3}.rg-rule .rg-minus{grid-column:3;grid-row:1}.rg-template label{width:100%}.rg-item .rg-tools{gap:9px}.rg-root .rg-link,.rg-root .rg-danger{font-size:.85rem}.rg-result{text-align:left}}
+.rg-meta{display:grid;grid-template-columns:1.2fr 1.15fr 1fr;gap:12px;margin-top:12px}
+.rg-meta label{min-width:0;align-content:space-between}
+.rg-history{margin-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.rg-history summary{padding:14px 0 4px;color:var(--a);font-size:.92rem;justify-content:start;gap:8px}
+.rg-history summary::before{content:"+";font-size:1.1rem}
+.rg-history[open] summary::before{content:"−"}
+.rg-history ol{list-style:none;padding:0;margin:0}
+.rg-history li{margin-top:15px;padding-left:13px;border-left:3px solid var(--a);font-size:.89rem}
+.rg-history li p{margin-top:4px;font-size:.86rem}
+.rg-history .rg-archive{color:var(--ink);background:var(--tint);padding:8px 12px;border-radius:7px}
+@media(max-width:740px){.rg-meta{grid-template-columns:1fr}}

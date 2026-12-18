@@ -27,3 +27,23 @@ Thumbs.db
 ~$*
 
 # .gitignore ne retire pas un fichier déjà suivi : vérifier git status avant chaque commit.
+
+# Ne versionner que les maquettes issues de la démonstration fictive.
+!dist/Choix_tableaux_de_bord.pdf
+*.mp3
+*.wav
+*.docx
+*.ods
+*.db
+*.db-*
+*.sqlite*
+*.bundle
+*.tar*
+*.local.json
+*.log
+.openai/
+resultats*/
+sources/
+Trajectoires_archive_interne*.json
+Trajectoires_choix*.txt
+Trajectoires_regles*.json

@@ -1,5 +1,7 @@
 # Suivi des tâches
 
+> Document de cadrage de novembre. Pour le prototype du 17 décembre, consulter les [correspondances réellement utilisées](import.md), les [décisions](decisions.md) et les [contrôles exécutés](recette_2026-12-17.md).
+
 [Tableau Base de connaissance](https://trello.com/b/N3q0qeqB)
 
 Les listes sont **À faire**, **En cours**, **À relire**, **En attente cliente** et **Terminé**.

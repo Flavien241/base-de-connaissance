@@ -1,5 +1,7 @@
 # Cadrage
 
+> Mise à jour du 17 décembre. Le relevé à 18 mois correspond aux fiches initialement intitulées « 12 mois ». L’application conserve le délai observé. Voir les [décisions](decisions.md) et le [bilan du prototype](recette_2026-12-17.md). La version partagée de novembre reste la référence proposée pour validation.
+
 Version du **6 novembre 2026**, proposée pour validation par Leila Belaribi. Encadrant : M. Haddad. Soutenance : 4 février 2027.
 
 ## Objectif

@@ -1,19 +1,38 @@
 # Conception technique
 
-L’outil comporte un import de fichiers, une base de données, un moteur configurable et un générateur de formulaires. Ahdi choisira les technologies libres au plus tard le 20 novembre après un essai des cinq feuilles. Il prendra en charge import et accès ; Abderrahim, modèle et moteur ; Louka, interface et formulaires ; Rayen, tests ; Flavien, hébergement et lancement avec Ahdi.
+État du 17 décembre 2026. Le cadrage de novembre prévoyait une chaîne d’import, un moteur configurable, des formulaires et des droits par service. Le prototype sépare l’analyse locale des classeurs et l’essai des habilitations. Le choix de JavaScript permet de partager les calculs entre le navigateur, les traitements par lots et le serveur de démonstration.
 
-## Composants
+## Mode autonome
 
-1. Importer un fichier dans l’espace de traitement autorisé.
-2. Vérifier sa structure et produire un rapport d’anomalies.
-3. Transformer les champs reconnus vers un modèle métier stable.
-4. Exécuter les règles versionnées sur une population explicite.
-5. Restituer les agrégats et leurs métadonnées selon les habilitations du service.
-6. Associer les résultats aux champs d’un modèle documentaire et générer le formulaire du demandeur avec son export.
+Ouvrir [dist/index.html](../dist/index.html) avec son arborescence complète. Le navigateur charge les ressources locales, y compris les exemples fictifs, les polices et les bibliothèques. Les licences associées se trouvent dans [dist/vendor](../dist/vendor) et [dist/fonts](../dist/fonts). Aucun serveur de calcul ni installation de paquets n’est nécessaire.
 
-Un serveur applicatif léger réalisera les traitements ; l’interface de lecture recevra les agrégats autorisés. Le stockage séparera sources, données normalisées, configurations, résultats et formulaires générés. La stack devra être libre, avec choix motivés et conditions de reprise documentées.
+| Module dans `dist/js` | Responsabilité |
+| --- | --- |
+| `classeur.js` et `import.js` | Lire Excel, reconnaître les en-têtes, contrôler les doublons et produire les observations normalisées et les alertes par feuille. |
+| `indicateurs.js` | Sélectionner la population et calculer les indicateurs selon les réponses utiles et le demandeur. |
+| `regles.js` | Créer, versionner et désactiver les règles personnalisées du tableau de bord. |
+| `vues.js` et `atelier.js` | Composer les blocs de direction, mémoriser leur ordre dans l’adresse et produire le relevé de choix. |
+| `rapports.js` et `pdf.js` | Préparer les tableaux et les métadonnées des restitutions, puis générer le classeur modifiable et le PDF. |
+| `app.js` | Coordonner la session, les filtres, les corrections temporaires et les téléchargements. |
 
-## Modèle logique
+Chaque enquête correspond à une promotion et une échéance réelle. Le contrôle utilise le code individuel pendant la lecture. Les objets de résultat ne conservent pas ce code. Plusieurs colonnes candidates pour un même champ bloquent la lecture. Les champs facultatifs absents sont signalés. Voir les [contrôles Excel](import.md). Les bases d’insertion et de mobilité restent séparées. La comparaison par spécialité et par genre porte sur des agrégats. Une jointure individuelle exigerait une clé autorisée et vérifiée.
+
+Les règles personnalisées utilisent une population, des conditions sur la base et des critères combinés par ET ou OU pour le numérateur. L’éditeur calcule des effectifs et des ratios sans exécuter de code saisi. Le [cas FI014](ajouter_indicateur.md) illustre la configuration sans modification du moteur. Les formulaires institutionnels suivent leurs [méthodes propres](METHODES.md). Le rapprochement des rubriques de l’extrait CTI 2023 reste provisoire.
+
+La session garde les observations, les corrections et les réglages en mémoire. Le fragment de l’adresse conserve la vue et les codes des blocs ordonnés. Le relevé texte documente les décisions et les notes. Un fichier JSON restaure les règles et leurs versions, avec les relevés agrégés si l’archive interne a été choisie. Le mode autonome expose les résultats sans masquage à toute personne disposant de la session.
+
+## Serveur local de démonstration
+
+Avec Node.js 24, lancer `node services/server.cjs` depuis la racine. Le service HTTP écoute uniquement sur `127.0.0.1`, par défaut sur le port 8787. Le client de [services](../services) sert à tester le formulaire CTI et les restrictions d’accès. Les imports de mobilité et les règles personnelles restent propres au mode autonome.
+
+1. Le serveur crée trois comptes temporaires, puis charge les enquêtes fictives. L’administrateur peut remplacer le lot par un classeur d’insertion. Les observations nécessaires restent en mémoire dans le processus.
+2. À chaque consultation, le serveur contrôle le périmètre, calcule le formulaire CTI et masque les petits effectifs avant transmission. Le navigateur du lecteur ne reçoit que des agrégats et leur trace. Le seuil initial de 3 sert à la recette.
+3. SQLite en mémoire conserve les références des lots, les versions du modèle, les résultats agrégés de chaque consultation et les événements d’export. Le PDF et le classeur reprennent le résultat enregistré. Le serveur vérifie les droits à l’export et impose au lecteur une nouvelle consultation après changement de lot ou de modèle.
+4. L’arrêt du processus efface la base et les sessions. Les fichiers téléchargés dépendent des règles du poste. Voir les [limites du masquage et des accès](services.md).
+
+## Modèle logique de référence
+
+Le tableau du cadrage initial décrit la cible fonctionnelle. Seuls les objets précisés ci-dessus disposent d’un historique dans le prototype.
 
 | Entité | Attributs principaux |
 |---|---|
@@ -29,20 +48,8 @@ Un serveur applicatif léger réalisera les traitements ; l’interface de lectu
 | Génération | modèle, résultats associés, date, format d’export et contrôles |
 | Compte et habilitation | identifiant, rôle, services autorisés, statut actif |
 
-Modifier une définition crée une nouvelle version et conserve les résultats antérieurs. Une définition appartient à un demandeur : le même intitulé peut recouvrir une autre formule ailleurs. Un écran guidé permet de créer, modifier ou désactiver un indicateur. Opérations du premier lot : comptage, filtres égalité/appartenance/seuil numérique, combinaison ET/OU, ventilation et ratio de deux décomptes. Champs requis, gestion des absences et dénominateur sont explicites. Pas de code arbitraire ni de moyenne/médiane promise. La recette vérifie FI014 ajouté par configuration seule, sans changement du moteur dans Git.
+## Reprise et évolutions
 
-L’import associe les champs par intitulé normalisé avec une table de correspondance versionnée par feuille. Les dates variables des questions sont normalisées, sans confondre premier emploi et emploi actuel. Colonne absente, valeur hors liste, doublon de clé ou feuille vide produisent un rapport indiquant feuille et champ ; les seuls calculs dépendants sont bloqués.
+Exécuter `node --test` depuis la racine pour contrôler les modules sur des jeux fictifs. L’utilitaire `node scripts/rapports.cjs --help` décrit la génération locale de rapports par lots, sans le masquage du serveur. Garder les sources, les rapports internes et les secrets hors du dépôt public.
 
-Chaque promotion × échéance est une enquête distincte. Le rapprochement insertion–mobilité est hors premier lot : les clés diffèrent. Une extension demanderait une clé validée ou une correspondance autorisée, avec détection des conflits ; aucune jointure approximative n’est prévue.
-
-Les lecteurs sont rattachés à un service et à un périmètre autorisé. Un administrateur peut gérer sources et définitions selon son autorisation ; un lecteur n’accède qu’aux agrégats et à leur traçabilité, jamais aux réponses individuelles. La démonstration utilisera un administrateur et deux lecteurs de services fictifs. Le seuil de masquage convenu s’appliquera aux résultats et à leurs traces, à l’écran comme à l’export. Le choix de ce seuil et les risques de reconstitution par filtres seront examinés avec l’école.
-
-La génération relie chaque champ à un résultat et conserve versions du modèle, des règles et des imports. Un champ manquant est signalé et ne devient pas zéro. La trace comprend enquête, population, filtres, règle, nombre de lignes retenues/exclues et réponses utiles. Le modèle sera demandé pour le 18 novembre ; sans réception au 20, l’extrait CTI 2023 sera le gabarit provisoire à faire approuver.
-
-## Choix à instruire
-
-Comparer une application Python avec interface intégrée à une interface web séparée. Retenir la solution que l’équipe sait lancer et maintenir. Évaluer le serveur de l’école : accès, environnement, stockage, sauvegarde et modalités de déploiement. Docker est une option de reprise, pas un prérequis acquis.
-
-## Démonstration
-
-À défaut de serveur confirmé, prévoir un lancement local avec données fictives et consignes reproductibles. Les copies locales des bases reçues ne valent pas accord pour un stockage partagé : emplacement, habilitations et conservation restent à confirmer avec l’école. Minimiser les champs traités. Aucune base brute ne sera ajoutée au Drive ou au serveur sans cet accord, ni au dépôt public. Flavien et Ahdi écriront et vérifieront la procédure de lancement quand le prototype existera.
+Avant un déploiement partagé, convenir avec l’école de l’hébergement, des habilitations, des règles de diffusion et de la prévention des recoupements entre requêtes. Prévoir la gestion des comptes, la conservation, la suppression, la journalisation durable et un essai de restauration. Le démonstrateur local ne fournit pas ces garanties. Aucun transfert des bases vers un stockage partagé ne découle de cet essai.

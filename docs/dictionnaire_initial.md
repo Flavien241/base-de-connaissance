@@ -1,5 +1,7 @@
 # Dictionnaire initial des données
 
+> Document de cadrage de novembre. Pour le prototype du 17 décembre, consulter les [correspondances réellement utilisées](import.md), les [décisions](decisions.md) et les [contrôles exécutés](recette_2026-12-17.md).
+
 Ce dictionnaire rapproche les noms utilisés dans l’application des colonnes des fichiers. La correspondance sera vérifiée pour chaque feuille, car les enquêtes présentent des différences.
 
 | Champ métier proposé | En-tête source ou signification | Contrôle prévu |

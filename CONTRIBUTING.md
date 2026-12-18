@@ -24,10 +24,8 @@ git push -u origin docs/mon-sujet
 
 Ouvrir une pull request, demander une relecture et ajouter son lien à la fiche Trello.
 
-## Répartition
+## Vérifier et faire relire
 
-La [répartition du README](README.md#équipe) attribue les modules : import et accès à Ahdi, moteur et modèle à Abderrahim, interface et formulaires à Louka, tests et guides à Rayen, coordination et hébergement à Flavien avec Ahdi.
+Avant une demande de fusion, exécuter `node --test` avec Node.js 24 et contrôler `git diff --cached --stat`. Utiliser des exemples fictifs pour reproduire une anomalie. Conserver les bases, captures sur données réelles et exports détaillés hors du dépôt. Le [bilan de recette](docs/recette_2026-12-17.md) décrit les contrôles complémentaires sur un poste habilité.
 
-Abderrahim calculera les valeurs attendues à la main ; Rayen préparera les jeux fictifs et exécutera les tests automatisés. La cliente approuvera les règles et les références métier.
-
-Une tâche passe dans Terminé lorsque son résultat est disponible et relu. Un point nécessitant une décision de la cliente reste dans En attente cliente. Chacun remplira sa grille officielle d’autoévaluation et ajoutera les liens de ses contributions aux tâches. Rayen et Flavien consolideront le bilan ; les grilles resteront privées. Les bases brutes sont exclues du dépôt ; leur stockage autorisé reste à convenir avec l’école.
+La [répartition](README.md#équipe) distingue le cadrage initial et la reprise de décembre. Rattacher le changement à sa fiche Trello, préciser les tests réellement lancés et indiquer les réserves. Une tâche passe dans Terminé après relecture. Une question métier reste dans En attente cliente jusqu’à réponse. Les grilles d’autoévaluation restent privées.

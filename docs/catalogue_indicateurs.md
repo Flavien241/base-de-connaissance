@@ -1,31 +1,31 @@
-# Catalogue initial des indicateurs
+# Catalogue des indicateurs
 
-Version du 6 novembre 2026. Les méthodes reprennent les 15 fiches insertion et 3 fiches mobilité reçues ; elles restent à valider avec la cliente. Une définition et ses versions sont rattachées à un demandeur : deux demandeurs peuvent calculer différemment un indicateur de même nom.
+Mise à jour du 17 décembre 2026. Les méthodes reprennent les 15 fiches insertion et 3 fiches mobilité reçues ; elles restent à valider avec la cliente. Une définition et ses versions sont rattachées à un demandeur : deux demandeurs peuvent calculer différemment un indicateur de même nom.
 
-| Référence | Objet | Horizon indiqué par la fiche | Priorité proposée |
+| Référence | Objet | Horizon appliqué | Priorité proposée |
 |---|---|---|---|
 | FI001 | Diplômés employés, thèses et VIE selon règle CTI | 6 mois | Premier lot de calcul |
-| FI002 | Diplômés employés | 12 mois | Après arbitrage 12/18 |
+| FI002 | Diplômés employés | 18 mois | Correspondance confirmée |
 | FI003 | Emploi trouvé en moins de deux mois | 6 mois | Après choix du champ délai |
-| FI004 | Emploi trouvé en moins de deux mois | 12 mois | Après arbitrages délai et horizon |
+| FI004 | Emploi trouvé en moins de deux mois | 18 mois | Champ délai à arbitrer |
 | FI005 | Diplômés en recherche d’emploi | 6 mois | Premier lot de calcul |
 | FI006 | Emploi cadre en France ou contrat français, hors thèses | 6 mois | Selon premier formulaire |
 | FI007 | Emploi à durée indéterminée en France ou contrat français | 6 mois | Selon premier formulaire |
-| FI008 | Emploi à durée indéterminée | 12 mois | Après arbitrage 12/18 |
+| FI008 | Emploi à durée indéterminée | 18 mois | Correspondance confirmée |
 | FI009 | Emploi basé à l’étranger, thèses et VIE inclus selon fiche | 6 mois | Selon premier formulaire |
-| FI010 | Emploi basé à l’étranger, dont VIE | 12 mois | Après arbitrage 12/18 |
-| FI011 | Emploi basé en France | 12 mois | Après arbitrage 12/18 |
+| FI010 | Emploi basé à l’étranger, dont VIE | 18 mois | Correspondance confirmée |
+| FI011 | Emploi basé en France | 18 mois | Correspondance confirmée |
 | FI012 | Diplômés en thèse | 6 mois | Premier lot de calcul |
-| FI013 | Diplômés en thèse | 12 mois | Après arbitrage 12/18 |
+| FI013 | Diplômés en thèse | 18 mois | Correspondance confirmée |
 | FI014 | Poursuite d’études | 6 mois | Exclusion des thèses à confirmer |
-| FI015 | Poursuite d’études | 12 mois | Horizon et exclusion des thèses à confirmer |
+| FI015 | Poursuite d’études | 18 mois | Exclusion des thèses à confirmer |
 | FI016 | Mobilité académique des diplômés | Dernière promotion | Extension mobilité |
 | FI017 | Stages à l’étranger des diplômés | Dernière promotion | Extension mobilité |
 | FI018 | Durées de mobilité des doubles diplômés sortants | Dernière promotion | Extension mobilité |
 
-Le pilote FI001/FI005/FI012, cible 4 décembre, vérifie trois décomptes fondés sur L (situation) et O (type d’études), sans dépendre du bloc d’emploi ambigu. Le catalogue complet des champs obligatoires du premier formulaire convenu est ciblé au 18 décembre ; il comprend ventilations par formation, promotion et genre et nombres de réponses. La CTI est l’hypothèse initiale, à confirmer. Les indicateurs de réussite et de mobilité restent en extension.
+La [décision sur les échéances](decisions.md) rattache les fiches initialement libellées « 12 mois » à la vague de 18 mois. Les originaux restent inchangés. FI006 reste limité à six mois et FI011 porte sur la vague longue. Les titres des fiches de mobilité demandent une confirmation distincte.
 
-Les fiches sont asymétriques : « cadre » est à 6 mois, « France » à 12 mois ; les données reçues sont à 6 et 18 mois. Ne pas inventer une mesure à 12 mois. Les titres « 6 mois après diplomation » des fiches mobilité ne fixent pas leur horizon d’observation : demander confirmation en extension.
+Le [pilote FI001, FI005 et FI012](recette_2026-12-17.md) vérifie les trois décomptes sur les six cas du cahier des charges. Les [méthodes](METHODES.md) décrivent les conventions de calcul et les [formulaires](formulaires.md) détaillent le rapprochement avec l’extrait CTI. Les champs obligatoires restent à confirmer.
 
 ## Contenu d’une fiche complète
 

@@ -1,6 +1,6 @@
 # Plan de recette initial
 
-Plan du 6 novembre 2026 ; ces tests ne sont pas encore exécutés. Abderrahim préparera les valeurs manuelles attendues ; Rayen produira les données fictives, automatisera et exécutera les tests, puis consignera les écarts. La cliente approuvera les règles et les références métier.
+Plan établi le 6 novembre 2026. Les attentes initiales ci-dessous sont conservées pour comparaison. Le [bilan du 17 décembre](recette_2026-12-17.md) précise les scénarios exécutés et les réserves. La validation métier et la relecture par le groupe restent à consigner.
 
 ## Exemple du pilote
 
