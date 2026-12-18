@@ -1,0 +1,22 @@
+{
+  "format": "trajectoires-regles",
+  "version": 2,
+  "rules": [
+    {
+      "id": "perso-cti-fi014",
+      "requester": "CTI",
+      "code": "FI014",
+      "name": "Poursuite d’études",
+      "revision": 1,
+      "horizon": 6,
+      "active": true,
+      "base": "valid",
+      "denominator": [],
+      "match": "all",
+      "criteria": [
+        {"field": "status", "op": "eq", "value": "study"}
+      ],
+      "history": []
+    }
+  ]
+}

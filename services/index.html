@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajectoires · Accès par service</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/client.js"></script>
+</head><body>
+<header><div class="brand"><b>///</b> Trajectoires <small>Polytech Lyon</small></div>
+<span id="profile">Démonstration locale</span><button hidden id="exit">Déconnexion</button></header>
+<main><p id="error" role="alert" hidden></p>
+<section id="login"><p class="tag">ACCÈS PAR SERVICE</p><h1>Insertion professionnelle</h1>
+<p>Utilisez les identifiants temporaires affichés au démarrage du serveur local.</p>
+<form id="signin" autocomplete="off">
+<label>Compte<select id="name"><option value="etudes">Service des études · FISE</option><option value="apprentissage">Service apprentissage · FISA</option><option value="admin">Administration</option></select></label>
+<label>Mot de passe<input type="password" id="password" required autocomplete="off" maxlength="64"></label>
+<button class="main">Se connecter</button></form></section>
+<div id="workspace" hidden>
+<p class="tag" id="source"></p><h1>Insertion professionnelle</h1>
+<p>Formulaire CTI de travail. Les résultats restent à valider avant transmission.</p>
+<details id="admin" hidden><summary>Administration de la démonstration</summary>
+<p>Seuls les classeurs autorisés pour cette démonstration locale peuvent être importés. Les deux services lecteurs reçoivent chacun les agrégats de leur voie.</p>
+<form id="import">
+<label>Classeur d’insertion au format Excel<input type="file" id="file" accept=".xlsx" required></label>
+<button>Remplacer la source</button><button type="button" id="demo">Revenir aux données fictives</button></form>
+<p id="alerts"></p>
+<form id="settings">
+<label>Seuil fictif<input id="threshold" type="number" min="3" max="50" required></label>
+<label>Ordre du formulaire<select id="order"><option value="results">Résultats puis méthodes</option><option value="methods">Méthodes puis résultats</option></select></label>
+<button>Créer une version</button></form>
+<button id="history">Historique des consultations et exports</button><div id="log"></div></details>
+<form id="filters">
+<label>Enquête<select id="wave"></select></label><label>Formation<select id="track"></select></label>
+<label>Spécialité<select id="spec"></select></label>
+<label>Genre<select id="sex"><option value="">Tous les genres</option><option value="F">Femmes</option><option value="H">Hommes</option><option value="NR">Non renseigné</option></select></label>
+<button class="main">Actualiser</button></form>
+<div id="result" hidden><div class="actions"><h2 id="scope"></h2><button id="pdf" class="main">Exporter en PDF</button><button id="xlsx">Excel</button></div>
+<div id="trace"></div><div id="tables"></div></div></div>
+</main><footer>Trajectoires · Serveur local de démonstration · Sessions limitées à une heure</footer></body></html>

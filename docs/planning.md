@@ -1,5 +1,7 @@
 # Planning prévisionnel
 
+> Point du 17 décembre 2026. Le [bilan de recette](recette_2026-12-17.md) distingue les contrôles réalisés et les validations attendues. Les dates initiales ci-dessous sont des objectifs. Le choix du formulaire complet conditionne le jalon du 18 décembre.
+
 Version du **6 novembre 2026**. Soutenance : **4 février 2027**. Les barres représentent le travail prévu.
 
 Le travail suit quatre étapes : définir les indicateurs, organiser les données d’insertion, remplir le formulaire d’un premier demandeur, puis étendre le périmètre.

@@ -1,5 +1,7 @@
 # Audit préliminaire des sources
 
+> Document de cadrage de novembre. Pour le prototype du 17 décembre, consulter les [correspondances réellement utilisées](import.md), les [décisions](decisions.md) et les [contrôles exécutés](recette_2026-12-17.md).
+
 Repères sur la structure des fichiers fournis et les points de calcul à clarifier avec la cliente.
 
 Audit de structure actualisé le 6 novembre 2026. Il ne constitue pas une validation des valeurs ni des méthodes métier.
